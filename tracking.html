@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | MediSwift Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tracking-container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-premium);
+        }
+        .order-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+        .progress-track {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 60px 0;
+        }
+        .progress-track::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+        .progress-track .step {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border: 4px solid #e2e8f0;
+            border-radius: 50%;
+            z-index: 2;
+            position: relative;
+        }
+        .progress-track .step.completed {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .progress-track .step.active {
+            border-color: var(--primary);
+        }
+        .step-label {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-card {
+            background: var(--bg-alt);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <span>Medi<span>Swift</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="prescription.html">Upload Prescription</a></li>
+                    <li><a href="tracking.html">Track Order</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="icon-btn" id="cart-trigger">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="tracking-container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h1>Track Your Order</h1>
+                <p>Enter your Order ID to see the current status</p>
+            </div>
+
+            <div class="order-search">
+                <input type="text" id="order-id-input" placeholder="Enter Order ID (e.g. MS-123456)">
+                <button class="btn btn-primary" onclick="trackOrder()">Track</button>
+            </div>
+
+            <div id="tracking-result" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h4 id="display-order-id">Order ID: MS-123456</h4>
+                        <p style="color: var(--text-muted);">Estimated Delivery: Oct 28, 2026</p>
+                    </div>
+                    <span class="product-tag" style="background: var(--primary-light); padding: 5px 15px; border-radius: 20px;">In Transit</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="step completed">
+                        <span class="step-label">Ordered</span>
+                    </div>
+                    <div class="step completed">
+                        <span class="step-label">Confirmed</span>
+                    </div>
+                    <div class="step active">
+                        <span class="step-label">Processing</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-label">Shipping</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-label">Delivered</span>
+                    </div>
+                </div>
+
+                <div class="status-card">
+                    <h4>Latest Update</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i> 
+                        Your order has been packed and is ready for dispatch from our Medical Warehouse.
+                    </p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Today, 10:45 AM</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function trackOrder() {
+            const id = document.getElementById('order-id-input').value;
+            if (id.trim()) {
+                document.getElementById('display-order-id').innerText = 'Order ID: ' + id;
+                document.getElementById('tracking-result').style.display = 'block';
+            } else {
+                alert('Please enter a valid Order ID');
+            }
+        }
+
+        // Auto-fill from URL if present
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get('order');
+            if (orderId) {
+                document.getElementById('order-id-input').value = orderId;
+                trackOrder();
+            }
+        };
+    </script>
+</body>
+</html>

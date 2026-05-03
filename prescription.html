@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Prescription | MediSwift Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .upload-container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-premium);
+        }
+        .upload-box {
+            border: 2px dashed #cbd5e0;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+        .upload-box:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .upload-box i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        #preview-container {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+        #preview-img {
+            max-width: 200px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <span>Medi<span>Swift</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="prescription.html">Upload Prescription</a></li>
+                    <li><a href="tracking.html">Track Order</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="icon-btn" id="cart-trigger">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="upload-container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h1>Upload Your Prescription</h1>
+                <p>Our licensed pharmacists will review it and get back to you shortly.</p>
+            </div>
+
+            <form id="prescription-form">
+                <div class="upload-box" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Click or Drag & Drop Prescription</h3>
+                    <p>Supported formats: JPG, PNG, PDF (Max 5MB)</p>
+                    <input type="file" id="file-input" hidden accept="image/*,.pdf">
+                </div>
+
+                <div id="preview-container">
+                    <img id="preview-img" src="" alt="Preview">
+                    <p id="file-name"></p>
+                    <button type="button" class="btn btn-outline" style="padding: 5px 15px; font-size: 0.8rem;" onclick="resetUpload()">Remove</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-name">Full Name</label>
+                    <input type="text" id="p-name" placeholder="Enter patient name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-phone">Phone Number</label>
+                    <input type="tel" id="p-phone" placeholder="Enter contact number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-notes">Special Instructions (Optional)</label>
+                    <textarea id="p-notes" rows="4" placeholder="Any specific instructions for the pharmacist?"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Prescription</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Cart Drawer & Overlay (needed for header icons) -->
+    <div id="cart-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times" id="cart-close" style="cursor: pointer;"></i>
+        </div>
+        <div id="cart-items"></div>
+        <div style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <strong>Total:</strong>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const previewContainer = document.getElementById('preview-container');
+        const previewImg = document.getElementById('preview-img');
+        const fileName = document.getElementById('file-name');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function() {
+            handleFile(this.files[0]);
+        });
+
+        function handleFile(file) {
+            if (file) {
+                fileName.innerText = file.name;
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImg.src = e.target.result;
+                        previewContainer.style.display = 'block';
+                        dropZone.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewImg.src = 'https://cdn-icons-png.flaticon.com/512/337/337946.png'; // PDF Icon
+                    previewContainer.style.display = 'block';
+                    dropZone.style.display = 'none';
+                }
+            }
+        }
+
+        function resetUpload() {
+            fileInput.value = '';
+            previewContainer.style.display = 'none';
+            dropZone.style.display = 'block';
+        }
+
+        document.getElementById('prescription-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Your prescription has been uploaded successfully! Our pharmacist will contact you shortly.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

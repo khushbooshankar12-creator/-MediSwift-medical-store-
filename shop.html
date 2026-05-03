@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | MediSwift Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-header {
+            background: var(--bg-alt);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <span>Medi<span>Swift</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="prescription.html">Upload Prescription</a></li>
+                    <li><a href="tracking.html">Track Order</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="icon-btn"><i class="fas fa-search"></i></div>
+                    <div class="icon-btn" id="cart-trigger">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="shop-header">
+        <div class="container">
+            <h1>Our Pharmacy Shop</h1>
+            <p>Browse our extensive range of authentic healthcare products</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="updateFilter('all', this)">All</button>
+            <button class="filter-btn" onclick="updateFilter('wellness', this)">Wellness</button>
+            <button class="filter-btn" onclick="updateFilter('otc', this)">OTC Meds</button>
+            <button class="filter-btn" onclick="updateFilter('skincare', this)">Skincare</button>
+            <button class="filter-btn" onclick="updateFilter('baby', this)">Baby Care</button>
+            <button class="filter-btn" onclick="updateFilter('nutrition', this)">Nutrition</button>
+        </div>
+
+        <div class="products-grid" id="shop-products">
+            <!-- Products loaded via JS -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        <span>MediSwift</span>
+                    </a>
+                    <p style="color: #a0aec0; margin-top: 20px;">Your trusted partner for all healthcare needs.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="prescription.html">Upload Prescription</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="policy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@mediswift.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 MediSwift Pharmacy.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times" id="cart-close" style="cursor: pointer;"></i>
+        </div>
+        <div id="cart-items"></div>
+        <div style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <strong>Total:</strong>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+    <script>
+        function updateFilter(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts(cat);
+        }
+
+        // Handle URL parameters for categories
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat') || 'all';
+            const btn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.innerText.toLowerCase().includes(cat.toLowerCase()));
+            if (btn) {
+                updateFilter(cat, btn);
+            } else {
+                filterProducts('all');
+            }
+        });
+    </script>
+</body>
+</html>

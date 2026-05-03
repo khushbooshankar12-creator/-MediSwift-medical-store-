@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediSwift | Your Trusted Online Pharmacy</title>
+    <meta name="description" content="Get authentic medicines delivered fast with MediSwift. Prescription upload, order tracking, and expert care.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <span>Medi<span>Swift</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="prescription.html">Upload Prescription</a></li>
+                    <li><a href="tracking.html">Track Order</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="icon-btn" id="search-trigger"><i class="fas fa-search"></i></div>
+                    <div class="icon-btn" id="cart-trigger">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <span class="product-tag">Trusted by 1M+ Users</span>
+                        <h1>Your Health, Delivered with Care.</h1>
+                        <p>Access genuine medications, healthcare products, and professional advice from the comfort of your home. Fast, secure, and reliable.</p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="shop.html" class="btn btn-primary">Shop Medicines</a>
+                            <a href="prescription.html" class="btn btn-outline">Upload Prescription</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&q=80&w=800" alt="Pharmacy Interior">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="container" style="margin-top: 80px;">
+            <div class="section-title">
+                <h2>Browse by Category</h2>
+                <p>Find exactly what you need from our curated categories</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="location.href='shop.html?cat=wellness'">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Wellness</h4>
+                </div>
+                <div class="category-card" onclick="location.href='shop.html?cat=otc'">
+                    <i class="fas fa-pills"></i>
+                    <h4>OTC Meds</h4>
+                </div>
+                <div class="category-card" onclick="location.href='shop.html?cat=skincare'">
+                    <i class="fas fa-spa"></i>
+                    <h4>Skincare</h4>
+                </div>
+                <div class="category-card" onclick="location.href='shop.html?cat=baby'">
+                    <i class="fas fa-baby"></i>
+                    <h4>Baby Care</h4>
+                </div>
+                <div class="category-card" onclick="location.href='shop.html?cat=nutrition'">
+                    <i class="fas fa-apple-alt"></i>
+                    <h4>Nutrition</h4>
+                </div>
+                <div class="category-card" onclick="location.href='shop.html?cat=personal'">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Personal Care</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Top rated items this week</p>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be loaded via JS -->
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="shop.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </section>
+
+        <!-- Prescription Upload CTA -->
+        <section class="container">
+            <div class="prescription-section">
+                <div class="container">
+                    <div class="prescription-flex">
+                        <div class="prescription-text">
+                            <h2>Need Prescription Meds?</h2>
+                            <p>Simply upload your prescription and our pharmacists will review and fulfill it for you.</p>
+                            <a href="prescription.html" class="btn btn-primary" style="background: white; color: var(--primary); margin-top: 20px;">Upload Now</a>
+                        </div>
+                        <div style="flex: 0 0 300px;">
+                            <i class="fas fa-file-medical" style="font-size: 10rem; opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="container" style="margin-bottom: 80px;">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; text-align: center;">
+                <div>
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h4>100% Genuine</h4>
+                </div>
+                <div>
+                    <i class="fas fa-truck" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h4>Fast Delivery</h4>
+                </div>
+                <div>
+                    <i class="fas fa-lock" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h4>Secure Payment</h4>
+                </div>
+                <div>
+                    <i class="fas fa-user-md" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h4>Expert Advice</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        <span>MediSwift</span>
+                    </a>
+                    <p style="color: #a0aec0; margin-top: 20px;">Your trusted partner for all healthcare needs. Quality medicines delivered to your doorstep.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="prescription.html">Upload Prescription</a></li>
+                        <li><a href="tracking.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="policy.html">Privacy Policy</a></li>
+                        <li><a href="policy.html">Terms of Service</a></li>
+                        <li><a href="policy.html">Return Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@mediswift.com</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Health Ave, Medical City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 MediSwift Pharmacy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3>Your Cart</h3>
+            <i class="fas fa-times" id="cart-close" style="cursor: pointer;"></i>
+        </div>
+        <div id="cart-items" style="max-height: 60vh; overflow-y: auto;">
+            <!-- Cart items will be loaded via JS -->
+            <p style="text-align: center; color: var(--text-muted);">Your cart is empty</p>
+        </div>
+        <div style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <strong>Total:</strong>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
